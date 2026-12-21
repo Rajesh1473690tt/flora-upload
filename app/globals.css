@@ -1,0 +1,29 @@
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:#fff;font-weight:800;letter-spacing:.2px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:#04050d}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 40% at 15% 10%,#0b6e7a88,transparent),radial-gradient(55% 45% at 90% 35%,#1b3fbf77,transparent),radial-gradient(60% 40% at 30% 100%,#0e8f5a66,transparent),#04050d;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{filter:hue-rotate(40deg) brightness(1.15)}}
+.edge{position:fixed;inset:0;z-index:60;pointer-events:none;padding:3px;border-radius:26px;background:conic-gradient(from var(--a),transparent 0 50%,#00f0ff,#7c4dff,#ff3d9a,#ffd23d,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.5s linear infinite}
+.edge.glow{filter:blur(9px);opacity:.9}
+.petal{position:fixed;top:-10vh;pointer-events:none;z-index:1;animation:fall linear infinite,sway ease-in-out infinite alternate;opacity:.9}
+@keyframes fall{to{top:110vh;transform:rotate(540deg)}}
+@keyframes sway{from{margin-left:-30px}to{margin-left:30px}}
+.app{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:34px 14px 60px}
+h1{margin:0 0 4px;text-align:center;font-size:32px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#7ff,#fff,#f9c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;margin:0 0 20px;font-size:13px;opacity:.85;letter-spacing:3px}
+.card{position:relative;margin-top:16px;background:rgba(255,255,255,.08);border-radius:22px;padding:16px;backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.card::before{content:"";position:absolute;inset:0;border-radius:22px;padding:2px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 55%,#00f0ff,#7c4dff,#ff3d9a,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+.drop{display:block;text-align:center;padding:34px 14px;border-radius:18px;border:2px dashed rgba(255,255,255,.35);cursor:pointer;letter-spacing:1px}
+.drop.over{background:rgba(0,240,255,.12)}.drop small{display:block;margin-top:6px;opacity:.75}
+.drop input{display:none}
+button{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-size:13px;letter-spacing:1px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#00b4d8,#7c4dff 55%,#ff3d9a)}
+.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2)}
+.file{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px;border-radius:16px;background:rgba(255,255,255,.07)}
+.file .th{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#000;flex:none}
+.file .info{flex:1;min-width:0}.name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#ff3d9a);transition:width .2s}
+.link{margin-top:8px;font-size:12px;word-break:break-all;color:#9ff}
+.btns{display:flex;gap:8px;margin-top:8px}
+.err{margin-top:8px;font-size:13px;color:#ff9aa8}
